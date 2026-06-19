@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="id"><head><script src="/_sdk/telemetry_sdk.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Portfolio 1 PPG Prajabatan</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,600;9..144,700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue:#0f5f8f;
+      --blue-soft:#dff4fb;
+      --blue-deep:#0d3d5d;
+      --yellow:#f5c84c;
+      --cream:#fffdf6;
+      --ink:#163142;
+      --muted:#68808d;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;color:var(--ink)}
+    .display-font{font-family:'Fraunces',serif}
+    .section-reveal{opacity:0;transform:translateY(28px);transition:all .8s ease}
+    .section-reveal.visible{opacity:1;transform:translateY(0)}
+    .timeline-line:before{content:"";position:absolute;left:0;right:0;top:26px;height:2px;background:#c7e4ee}
+    .cycle-btn.active{background:var(--blue);color:white;box-shadow:0 10px 24px rgba(15,95,143,.22)}
+    .cycle-btn.active .cycle-dot{background:var(--yellow);border-color:white}
+    .gallery-card:hover img{transform:scale(1.06)}
+    .nav-link.active{color:var(--blue)}
+    .pattern{
+      background-image: radial-gradient(rgba(15,95,143,.12) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/resizing_sdk.js" type="text/javascript"></script>
+ </head>
+ <body data-template-id="__page-root" class="w-full bg-white" style="background: rgb(255, 255, 255);">
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-sky-100">
+   <nav class="max-w-7xl mx-auto px-5 md:px-8 h-20 flex items-center justify-between"><a href="#beranda" class="flex items-center gap-3">
+     <div data-template-id="brand-mark" class="canva-container w-11 h-11 rounded-2xl bg-sky-100 flex items-center justify-center text-sky-700" style="background: rgb(223, 244, 251); color: rgb(15, 95, 143);"><i data-lucide="graduation-cap" class="w-6 h-6"></i>
+     </div>
+     <div>
+      <p data-template-id="brand-title" class="canva-text text-sm font-bold tracking-wide" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 16px;">E-PORTFOLIO PPG</p>
+      <p data-template-id="brand-subtitle" class="canva-text text-xs text-slate-500" style="color: rgb(107, 114, 128); font-weight: 400; font-style: normal; font-size: 16px;">Prajabatan 2026</p>
+     </div></a>
+    <div class="hidden lg:flex items-center gap-7 text-sm font-medium"><a data-template-id="nav-home" href="#beranda" class="canva-link nav-link hover:text-sky-700" style="font-weight: 400; font-style: normal; font-size: 16px;">Beranda</a> <a data-template-id="nav-profile" href="#profil" class="canva-link nav-link hover:text-sky-700" style="font-weight: 400; font-style: normal; font-size: 16px;">Profil</a> <a data-template-id="nav-artifact" href="#artefak" class="canva-link nav-link hover:text-sky-700" style="font-weight: 400; font-style: normal; font-size: 16px;">Artefak</a> <a data-template-id="nav-assessment" href="#penilaian" class="canva-link nav-link hover:text-sky-700" style="font-weight: 400; font-style: normal; font-size: 16px;">Penilaian</a> <a data-template-id="nav-practice" href="#praktik" class="canva-link nav-link hover:text-sky-700" style="font-weight: 400; font-style: normal; font-size: 16px;">Praktik Mengajar</a> <a data-template-id="nav-model" href="#model-guru" class="canva-link nav-link hover:text-sky-700" style="font-weight: 400; font-style: normal; font-size: 16px;">Model Guru</a> <a data-template-id="nav-gallery" href="#dokumentasi" class="canva-link nav-link hover:text-sky-700" style="font-weight: 400; font-style: normal; font-size: 16px;">Dokumentasi</a>
+    </div><button id="mobileMenuBtn" class="lg:hidden w-10 h-10 rounded-xl border border-sky-100 flex items-center justify-center" aria-label="Buka menu"> <i data-lucide="menu" class="w-5 h-5"></i> </button>
+   </nav>
+   <div id="mobileMenu" class="hidden lg:hidden border-t border-sky-100 bg-white px-5 py-4 space-y-3 text-sm"><a data-template-id="mobile-nav-home" href="#beranda" class="canva-link block" style="font-weight: 400; font-style: normal; font-size: 16px;">Beranda</a> <a data-template-id="mobile-nav-profile" href="#profil" class="canva-link block" style="font-weight: 400; font-style: normal; font-size: 16px;">Profil</a> <a data-template-id="mobile-nav-artifact" href="#artefak" class="canva-link block" style="font-weight: 400; font-style: normal; font-size: 16px;">Artefak</a> <a data-template-id="mobile-nav-assessment" href="#penilaian" class="canva-link block" style="font-weight: 400; font-style: normal; font-size: 16px;">Penilaian</a> <a data-template-id="mobile-nav-practice" href="#praktik" class="canva-link block" style="font-weight: 400; font-style: normal; font-size: 16px;">Praktik Mengajar</a> <a data-template-id="mobile-nav-model" href="#model-guru" class="canva-link block" style="font-weight: 400; font-style: normal; font-size: 16px;">Model Guru</a> <a data-template-id="mobile-nav-gallery" href="#dokumentasi" class="canva-link block" style="font-weight: 400; font-style: normal; font-size: 16px;">Dokumentasi</a>
+   </div>
+  </header>
+  <main>
+   <section id="beranda" class="relative overflow-hidden bg-[#f8fdff]">
+    <div class="absolute inset-0 pattern opacity-70"></div>
+    <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-yellow-200/50 blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-sky-200/40 blur-3xl"></div>
+    <div class="relative max-w-7xl mx-auto px-5 md:px-8 py-16 md:py-24 grid lg:grid-cols-2 gap-14 items-center">
+     <div class="section-reveal">
+      <div data-template-id="hero-badge" class="canva-tag inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-sky-700 border border-sky-100 shadow-sm text-sm font-medium" style="background: rgb(255, 255, 255); color: rgb(15, 95, 143); font-weight: 400; font-style: normal; font-size: 16px;">Perjalanan belajar, berkarya, dan bertumbuh</div>
+      <h1 data-template-id="hero-title" class="canva-text display-font mt-6 text-4xl md:text-6xl leading-tight text-slate-900 max-w-2xl" style="color: rgb(16, 47, 70); font-weight: 700; font-style: normal; font-size: 32px;">E-Portfolio 1 PPG Prajabatan</h1>
+      <p data-template-id="hero-subtitle" class="canva-text mt-5 text-lg md:text-xl text-slate-600 max-w-xl leading-relaxed" style="color: rgb(92, 113, 128); font-weight: 400; font-style: normal; font-size: 16px;">Ruang refleksi perjalanan profesional sebagai calon pendidik Bahasa dan Sastra Indonesia.</p>
+      <div class="mt-7 space-y-1">
+       <p data-template-id="hero-name" class="canva-text text-xl font-semibold text-slate-900" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 16px;">Fadhillah Nur Farida</p>
+       <p data-template-id="hero-study" class="canva-text text-slate-600" style="color: rgb(92, 113, 128); font-weight: 400; font-style: normal; font-size: 16px;">Pendidikan Bahasa dan Sastra Indonesia</p>
+       <p data-template-id="hero-campus" class="canva-text text-sky-700 font-medium" style="color: rgb(15, 95, 143); font-weight: 600; font-style: normal; font-size: 16px;">Universitas Tidar</p>
+      </div>
+      <div class="mt-9 flex flex-wrap gap-4"><a data-template-id="hero-button" href="#profil" class="canva-button inline-flex items-center gap-2 px-6 py-3 rounded-full bg-sky-700 text-white font-semibold shadow-lg shadow-sky-200 hover:bg-sky-800 transition" style="background: rgb(15, 95, 143); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Jelajahi Profil</a>
+       <div data-template-id="hero-year" class="canva-tag inline-flex items-center px-5 py-3 rounded-full bg-white border border-sky-100 text-slate-600 text-sm" style="background: rgb(255, 255, 255); color: rgb(92, 113, 128); font-weight: 400; font-style: normal; font-size: 16px;">PPG Prajabatan 2026 · Gelombang 1</div>
+      </div>
+     </div>
+     <div class="section-reveal relative">
+      <div data-template-id="hero-visual-bg" class="canva-container absolute inset-6 rounded-[2rem] bg-sky-100 rotate-3" style="background: rgb(223, 244, 251);"></div>
+      <div class="relative rounded-[2rem] bg-white p-5 shadow-2xl shadow-sky-100">
+       <div class="rounded-[1.5rem] bg-gradient-to-br from-sky-50 to-white p-6 md:p-8 min-h-[430px] flex flex-col justify-between">
+        <div class="flex justify-between items-start">
+         <div data-template-id="hero-small-card" class="canva-card px-4 py-3 rounded-2xl bg-white shadow-sm" style="background: rgb(255, 255, 255);">
+          <p data-template-id="hero-small-card-title" class="canva-text text-xs uppercase tracking-[0.2em] text-sky-700 font-semibold" style="color: rgb(15, 95, 143); font-weight: 700; font-style: normal; font-size: 16px;">PORTFOLIO</p>
+          <p data-template-id="hero-small-card-copy" class="canva-text text-sm mt-1 text-slate-600" style="color: rgb(107, 114, 128); font-weight: 400; font-style: normal; font-size: 16px;">UTS</p>
+         </div>
+         <div class="w-14 h-14 rounded-2xl bg-yellow-300 flex items-center justify-center text-slate-800"><i data-lucide="book-open" class="w-7 h-7"></i>
+         </div>
+        </div>
+        <div class="flex justify-center py-4">
+         <div class="relative">
+          <div class="absolute inset-0 rounded-full border-[10px] border-yellow-200 translate-x-3 translate-y-3"></div><img data-template-id="hero-profile-image" loading="lazy" class="canva-image relative w-64 h-64 md:w-72 md:h-72 object-cover rounded-full border-8 border-white shadow-xl" src="fotodiri.jpeg" alt="Student portrait">
+         </div>
+        </div>
+        <div class="flex items-center justify-between">
+         <div class="flex -space-x-3"><span class="w-10 h-10 rounded-full bg-sky-200 border-2 border-white"></span> <span class="w-10 h-10 rounded-full bg-yellow-200 border-2 border-white"></span> <span class="w-10 h-10 rounded-full bg-sky-300 border-2 border-white"></span>
+         </div>
+         <div data-template-id="hero-note" class="canva-tag text-sm px-4 py-2 rounded-full bg-white text-slate-600 shadow-sm" style="background: rgb(255, 255, 255); color: rgb(92, 113, 128); font-weight: 400; font-style: normal; font-size: 16px;">Pendidikan Bahasa dan Sastra Indonesia</div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section id="profil" class="max-w-7xl mx-auto px-5 md:px-8 py-20 section-reveal">
+    <div class="max-w-3xl mb-10">
+     <p data-template-id="profile-eyebrow" class="canva-text text-sky-700 font-semibold uppercase tracking-[0.22em] text-xs" style="color: rgb(15, 95, 143); font-weight: 700; font-style: normal; font-size: 16px;">PROFIL MAHASISWA</p>
+     <h2 data-template-id="profile-title" class="canva-text display-font mt-3 text-3xl md:text-5xl text-slate-900" style="color: rgb(16, 47, 70); font-weight: 700; font-style: normal; font-size: 24px;">Latar Belakang Mahasiswa</h2>
+     <p data-template-id="profile-intro" class="canva-text mt-4 text-slate-600 leading-relaxed" style="color: rgb(92, 113, 128); font-weight: 400; font-style: normal; font-size: 16px;">Setiap pengalaman membuat saya belajar, berpikir, dan hadir untuk peserta didik.</p>
+    </div>
+    <div class="grid lg:grid-cols-3 gap-6">
+     <article data-template-id="identity-card" class="canva-card bg-sky-50 rounded-3xl p-6 border border-sky-100" style="background: rgb(238, 250, 255);">
+      <div class="flex items-center justify-between">
+       <div>
+        <p data-template-id="identity-label" class="canva-text text-xs tracking-[0.2em] uppercase text-sky-700 font-semibold" style="color: rgb(15, 95, 143); font-weight: 700; font-style: normal; font-size: 16px;">PROFIL</p>
+        <h3 data-template-id="identity-title" class="canva-text mt-2 text-xl font-bold text-slate-900" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 19px;">Identitas Diri</h3>
+       </div>
+       <div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center text-sky-700"><i data-lucide="user-round" class="w-5 h-5"></i>
+       </div>
+      </div><img data-template-id="profile-image" loading="lazy" class="canva-image w-32 h-32 object-cover rounded-full border-4 border-white shadow-md mx-auto mt-7" src="fotodiri2.jpeg" alt="Fadhillah Nur Farida portrait">
+      <div class="mt-7 space-y-4">
+       <div>
+        <p data-template-id="identity-name-label" class="canva-text text-xs uppercase tracking-wider text-slate-400" style="color: rgb(148, 163, 184); font-weight: 400; font-style: normal; font-size: 16px;">Nama</p>
+        <p data-template-id="identity-name" class="canva-text font-semibold text-slate-800" style="color: rgb(22, 49, 66); font-weight: 600; font-style: normal; font-size: 16px;">Fadhillah Nur Farida</p>
+       </div>
+       <div>
+        <p data-template-id="identity-study-label" class="canva-text text-xs uppercase tracking-wider text-slate-400" style="color: rgb(148, 163, 184); font-weight: 400; font-style: normal; font-size: 16px;">Program Studi</p>
+        <p data-template-id="identity-study" class="canva-text font-semibold text-slate-800" style="color: rgb(22, 49, 66); font-weight: 600; font-style: normal; font-size: 16px;">Pendidikan Bahasa dan Sastra Indonesia</p>
+       </div>
+       <div>
+        <p data-template-id="identity-origin-label" class="canva-text text-xs uppercase tracking-wider text-slate-400" style="color: rgb(148, 163, 184); font-weight: 400; font-style: normal; font-size: 16px;">Asal Daerah</p>
+        <p data-template-id="identity-origin" class="canva-text font-semibold text-slate-800" style="color: rgb(22, 49, 66); font-weight: 600; font-style: normal; font-size: 16px;">Magelang</p>
+       </div>
+      </div>
+     </article>
+     <article data-template-id="profile-story-card" class="canva-card lg:col-span-2 bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden" style="background: rgb(255, 255, 255);">
+      <div class="grid md:grid-cols-[0.9fr_1.1fr] h-full"><img data-template-id="magelang-image" loading="lazy" class="canva-image w-full h-64 md:h-full object-cover" src="https://images.pexels.com/photos/6109260/pexels-photo-6109260.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Majestic view of the ancient Borobudur Temple's stupas during sunrise in Java, Indonesia">
+       <div class="p-6 md:p-8">
+        <div class="inline-flex w-11 h-11 rounded-2xl bg-yellow-100 items-center justify-center text-yellow-700"><i data-lucide="map-pin" class="w-5 h-5"></i>
+        </div>
+        <h3 data-template-id="profile-story-title" class="canva-text mt-5 text-2xl font-bold text-slate-900" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 19px;">Narasi Profil</h3>
+        <p data-template-id="profile-story-copy" class="canva-text mt-4 text-sm md:text-[15px] leading-7 text-slate-600" style="color: rgb(92, 113, 128); font-weight: 400; font-style: normal; font-size: 16px;">Saya Fadhillah Nur Farida, mahasiswa Program Pendidikan Profesi Guru (PPG) yang berasal dari Magelang, Jawa Tengah. Magelang merupakan daerah yang kaya akan keindahan alam, budaya, dan sejarah. Kota ini dikenal dengan julukan “Tuin van Java” karena dikelilingi oleh lima gunung, yaitu Merapi, Merbabu, Sumbing, Telomoyo, dan Perbukitan Menoreh. Selain mempunyai Candi Borobudur sebagai salah satu warisan budaya dunia, Magelang juga dijuluki Kota Sejuta Bunga karena suasananya yang asri dan sejuk. Magelang menjadi tempat yang nyaman untuk tumbuh dan belajar.</p>
+       </div>
+      </div>
+     </article>
+    </div>
+    <div class="grid lg:grid-cols-[1.2fr_.8fr] gap-6 mt-6">
+     <article data-template-id="inspiration-card" class="canva-card bg-white border border-slate-100 rounded-3xl overflow-hidden shadow-sm" style="background: rgb(255, 255, 255);">
+      <div class="grid md:grid-cols-[180px_1fr]"><img data-template-id="mandela-image" loading="lazy" class="canva-image w-full h-56 md:h-full object-cover" src="https://images.pexels.com/photos/5504170/pexels-photo-5504170.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Close-up of Nelson Mandela statue with arms raised, set against a bright sky">
+       <div class="p-6">
+        <p data-template-id="inspiration-label" class="canva-text text-xs tracking-[0.2em] uppercase text-sky-700 font-semibold" style="color: rgb(15, 95, 143); font-weight: 700; font-style: normal; font-size: 16px;">TOKOH INSPIRATIF</p>
+        <h3 data-template-id="inspiration-title" class="canva-text mt-2 text-2xl font-bold text-slate-900" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 19px;">Nelson Mandela</h3>
+        <p data-template-id="inspiration-copy" class="canva-text mt-4 text-sm leading-7 text-slate-600" style="color: rgb(92, 113, 128); font-weight: 400; font-style: normal; font-size: 16px;">Nelson Mandela menunjukkan bahwa pendidikan merupakan salah satu alat paling kuat untuk membawa perubahan. Sebagai calon guru, saya terinspirasi oleh keyakinan beliau bahwa pendidikan dapat mengubah kehidupan seseorang dan membangun masa depan yang lebih baik.</p>
+       </div>
+      </div>
+     </article>
+     <article data-template-id="quote-card" class="canva-card rounded-3xl p-7 bg-sky-800 text-white relative overflow-hidden" style="background: rgb(15, 95, 143);">
+      <div class="absolute -right-5 -top-5 text-white/10"><i data-lucide="quote" class="w-28 h-28"></i>
+      </div>
+      <p data-template-id="quote-label" class="canva-text text-xs uppercase tracking-[0.2em] text-sky-100" style="color: rgb(223, 244, 251); font-weight: 400; font-style: normal; font-size: 16px;">QUOTE INSPIRATIF</p>
+      <p data-template-id="quote-copy" class="canva-text display-font mt-5 text-2xl leading-relaxed" style="color: rgb(255, 255, 255); font-weight: 600; font-style: normal; font-size: 16px;">“Education is the most powerful weapon which you can use to change the world.”</p>
+      <p data-template-id="quote-author" class="canva-text mt-5 text-sm text-sky-100" style="color: rgb(223, 244, 251); font-weight: 400; font-style: normal; font-size: 16px;">— Nelson Mandela</p>
+     </article>
+    </div>
+   </section>
+   <section id="artefak" class="bg-sky-50 py-20 section-reveal">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+     <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-12">
+      <div class="max-w-3xl">
+       <p data-template-id="artifact-eyebrow" class="canva-text text-sky-700 font-semibold uppercase tracking-[0.22em] text-xs" style="color: rgb(15, 95, 143); font-weight: 700; font-style: normal; font-size: 16px;">ARTEFAK PRODUK</p>
+       <h2 data-template-id="artifact-title" class="canva-text display-font mt-3 text-3xl md:text-5xl text-slate-900" style="color: rgb(16, 47, 70); font-weight: 700; font-style: normal; font-size: 24px;">Rencana dan Perangkat Pembelajaran Mendalam</h2>
+       <p data-template-id="artifact-intro" class="canva-text mt-4 text-slate-600 leading-relaxed" style="color: rgb(92, 113, 128); font-weight: 400; font-style: normal; font-size: 16px;">Dokumen yang merekam proses perencanaan pembelajaran secara mendalam dan terarah.</p>
+      </div>
+      <div data-template-id="artifact-note" class="canva-tag inline-flex px-4 py-2 rounded-full bg-white text-sky-700 text-sm shadow-sm" style="background: rgb(255, 255, 255); color: rgb(15, 95, 143); font-weight: 400; font-style: normal; font-size: 16px;">2 dokumen modul pembelajaran</div>
+     </div>
+     <div class="relative grid md:grid-cols-2 gap-6">
+      <div class="hidden md:block absolute left-1/2 top-6 bottom-6 w-px bg-sky-200"></div>
+      <article data-template-id="module-one-card" class="canva-card relative bg-white rounded-3xl p-6 shadow-sm border border-sky-100" style="background: rgb(255, 255, 255);">
+       <div class="absolute -right-3 top-8 hidden md:flex w-6 h-6 rounded-full bg-yellow-300 border-4 border-sky-50"></div>
+       <div class="w-12 h-12 rounded-2xl bg-sky-100 flex items-center justify-center text-sky-700">
+        <i data-lucide="file-text" class="w-5 h-5"></i>
+       </div>
+       <p data-template-id="module-one-label" class="canva-text mt-6 text-xs uppercase tracking-[0.2em] text-sky-700 font-semibold" style="color: rgb(15, 95, 143); font-weight: 700; font-style: normal; font-size: 16px;">MODUL 01</p>
+       <h3 data-template-id="module-one-title" class="canva-text mt-2 text-2xl font-bold text-slate-900" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 19px;">Modul Teks Laporan</h3>
+       <p data-template-id="module-one-copy" class="canva-text mt-3 text-slate-600 text-sm leading-6" style="color: rgb(92, 113, 128); font-weight: 400; font-style: normal; font-size: 16px;">Rencana pembelajaran mendalam untuk materi teks laporan dengan model TGT.</p><a data-template-id="module-one-button" href="https://drive.google.com/file/d/1iOMkzqr7DG9xihNjd2zjCVAkTkwcwwXR/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="canva-button mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-700 text-white text-sm font-semibold" style="background: rgb(15, 95, 143); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Lihat Dokumen</a>
+      </article>
+      <article data-template-id="module-two-card" class="canva-card relative bg-white rounded-3xl p-6 shadow-sm border border-sky-100 md:mt-20" style="background: rgb(255, 255, 255);">
+       <div class="absolute -left-3 top-8 hidden md:flex w-6 h-6 rounded-full bg-yellow-300 border-4 border-sky-50"></div>
+       <div class="w-12 h-12 rounded-2xl bg-yellow-100 flex items-center justify-center text-yellow-700">
+        <i data-lucide="book-open-text" class="w-5 h-5"></i>
+       </div>
+       <p data-template-id="module-two-label" class="canva-text mt-6 text-xs uppercase tracking-[0.2em] text-sky-700 font-semibold" style="color: rgb(15, 95, 143); font-weight: 700; font-style: normal; font-size: 16px;">MODUL 02</p>
+       <h3 data-template-id="module-two-title" class="canva-text mt-2 text-2xl font-bold text-slate-900" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 19px;">Modul Teks Puisi</h3>
+       <p data-template-id="module-two-copy" class="canva-text mt-3 text-slate-600 text-sm leading-6" style="color: rgb(92, 113, 128); font-weight: 400; font-style: normal; font-size: 16px;">Perangkat pembelajaran mendalam untuk materi teks puisi dengan model PBL.</p><a data-template-id="module-two-button" href="https://drive.google.com/file/d/189jwhjonk9JBjj82m2kEOXQsOQpUesaA/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="canva-button mt-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-700 text-white text-sm font-semibold" style="background: rgb(15, 95, 143); color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Lihat Dokumen</a>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section id="penilaian" class="max-w-7xl mx-auto px-5 md:px-8 py-20 section-reveal">
+    <div class="max-w-3xl mb-12">
+     <p data-template-id="assessment-eyebrow" class="canva-text text-sky-700 font-semibold uppercase tracking-[0.22em] text-xs" style="color: rgb(15, 95, 143); font-weight: 700; font-style: normal; font-size: 16px;">PENILAIAN</p>
+     <h2 data-template-id="assessment-title" class="canva-text display-font mt-3 text-3xl md:text-5xl text-slate-900" style="color: rgb(16, 47, 70); font-weight: 700; font-style: normal; font-size: 24px;">Evaluasi dan umpan balik profesional</h2>
+     <p data-template-id="assessment-intro" class="canva-text mt-4 text-slate-600 leading-relaxed" style="color: rgb(92, 113, 128); font-weight: 400; font-style: normal; font-size: 16px;">Dokumen penilaian guru pamong menjadi bagian penting dari proses refleksi dan pengembangan diri.</p>
+    </div>
+    <div>
+     <div class="flex items-center gap-3 mb-5">
+      <div class="w-10 h-10 rounded-2xl bg-yellow-100 text-yellow-700 flex items-center justify-center">
+       <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+      </div>
+      <h3 data-template-id="appendix-seven-title" class="canva-text text-2xl font-bold text-slate-900" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 19px;">Lampiran 7</h3>
+     </div>
+     <div class="grid md:grid-cols-2 gap-5">
+      <article data-template-id="appendix-seven-card-one" class="canva-card bg-white border border-slate-100 rounded-3xl p-5 shadow-sm" style="background: rgb(255, 255, 255);"><span class="inline-flex w-9 h-9 rounded-full bg-sky-100 items-center justify-center text-sky-700 font-bold">01</span>
+       <h4 data-template-id="appendix-seven-one-title" class="canva-text mt-4 font-bold text-lg" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 16px;">Asistensi 1</h4>
+       <p data-template-id="appendix-seven-one-copy" class="canva-text mt-2 text-sm text-slate-500" style="color: rgb(107, 114, 128); font-weight: 400; font-style: normal; font-size: 16px;">Catatan awal pendampingan dan masukan pembelajaran.</p><a data-template-id="appendix-seven-one-button" href="https://drive.google.com/file/d/1IXHWSntR_bnwjWUuOkGJYGUaLhJDQuJp/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="canva-button mt-5 inline-flex gap-2 items-center text-sm font-semibold text-sky-700" style="color: rgb(15, 95, 143); font-weight: 700; font-style: normal; font-size: 16px;">Lihat Dokumen</a>
+      </article>
+      <article data-template-id="appendix-seven-card-two" class="canva-card bg-white border border-slate-100 rounded-3xl p-5 shadow-sm" style="background: rgb(255, 255, 255);"><span class="inline-flex w-9 h-9 rounded-full bg-yellow-100 items-center justify-center text-yellow-700 font-bold">02</span>
+       <h4 data-template-id="appendix-seven-two-title" class="canva-text mt-4 font-bold text-lg" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 16px;">Asistensi 2</h4>
+       <p data-template-id="appendix-seven-two-copy" class="canva-text mt-2 text-sm text-slate-500" style="color: rgb(107, 114, 128); font-weight: 400; font-style: normal; font-size: 16px;">Refleksi lanjutan terhadap penyusunan dan pelaksanaan pembelajaran.</p><a data-template-id="appendix-seven-two-button" href="https://drive.google.com/file/d/1PwzW1tHTllNpv2mOdaukx-nhjumD9-zX/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="canva-button mt-5 inline-flex gap-2 items-center text-sm font-semibold text-sky-700" style="color: rgb(15, 95, 143); font-weight: 700; font-style: normal; font-size: 16px;">Lihat Dokumen</a>
+      </article>
+     </div>
+    </div>
+    <div class="mt-14">
+     <div class="flex items-center gap-3 mb-5">
+      <div class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-700 flex items-center justify-center">
+       <i data-lucide="files" class="w-5 h-5"></i>
+      </div>
+      <h3 data-template-id="appendix-eight-title" class="canva-text text-2xl font-bold text-slate-900" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 19px;">Lampiran 8</h3>
+     </div>
+     <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-4">
+      <article data-template-id="lamp8-card-1" class="canva-card rounded-2xl border border-slate-100 p-4 bg-white shadow-sm" style="background: rgb(255, 255, 255);">
+       <span class="text-sky-700 font-bold">01</span>
+       <h4 data-template-id="lamp8-title-1" class="canva-text mt-3 font-semibold" style="color: rgb(22, 49, 66); font-weight: 600; font-style: normal; font-size: 16px;">Praktik Terbimbing 1</h4><a data-template-id="lamp8-button-1" href="https://drive.google.com/file/d/1FSkLgEib_P9KfkTCGXc5Z2Hwzy6P0ev3/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="canva-button mt-4 inline-flex text-sm text-sky-700 font-semibold" style="color: rgb(15, 95, 143); font-weight: 700; font-style: normal; font-size: 16px;">Lihat Dokumen</a>
+      </article>
+      <article data-template-id="lamp8-card-2" class="canva-card rounded-2xl border border-slate-100 p-4 bg-white shadow-sm" style="background: rgb(255, 255, 255);">
+       <span class="text-sky-700 font-bold">02</span>
+       <h4 data-template-id="lamp8-title-2" class="canva-text mt-3 font-semibold" style="color: rgb(22, 49, 66); font-weight: 600; font-style: normal; font-size: 16px;">Praktik Terbimbing 2</h4><a data-template-id="lamp8-button-2" href="https://drive.google.com/file/d/1bYIjbkDnMzYjtPYRANDH1y86m-UO5rrT/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="canva-button mt-4 inline-flex text-sm text-sky-700 font-semibold" style="color: rgb(15, 95, 143); font-weight: 700; font-style: normal; font-size: 16px;">Lihat Dokumen</a>
+      </article>
+      <article data-template-id="lamp8-card-3" class="canva-card rounded-2xl border border-slate-100 p-4 bg-white shadow-sm" style="background: rgb(255, 255, 255);">
+       <span class="text-sky-700 font-bold">03</span>
+       <h4 data-template-id="lamp8-title-3" class="canva-text mt-3 font-semibold" style="color: rgb(22, 49, 66); font-weight: 600; font-style: normal; font-size: 16px;">Praktik Terbimbing 3</h4><a data-template-id="lamp8-button-3" href="https://drive.google.com/file/d/18Red0pWgCFFbrDcCPU87B3AV_8Vvqpo_/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="canva-button mt-4 inline-flex text-sm text-sky-700 font-semibold" style="color: rgb(15, 95, 143); font-weight: 700; font-style: normal; font-size: 16px;">Lihat Dokumen</a>
+      </article>
+      <article data-template-id="lamp8-card-4" class="canva-card rounded-2xl border border-slate-100 p-4 bg-white shadow-sm" style="background: rgb(255, 255, 255);">
+       <span class="text-sky-700 font-bold">04</span>
+       <h4 data-template-id="lamp8-title-4" class="canva-text mt-3 font-semibold" style="color: rgb(22, 49, 66); font-weight: 600; font-style: normal; font-size: 16px;">Praktik Terbimbing 4</h4><a data-template-id="lamp8-button-4" href="https://drive.google.com/file/d/1TfosTYyznFRCadEXA9WOzLq_Xa7XR5i3/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="canva-button mt-4 inline-flex text-sm text-sky-700 font-semibold" style="color: rgb(15, 95, 143); font-weight: 700; font-style: normal; font-size: 16px;">Lihat Dokumen</a>
+      </article>
+      <article data-template-id="lamp8-card-5" class="canva-card rounded-2xl border border-slate-100 p-4 bg-white shadow-sm" style="background: rgb(255, 255, 255);">
+       <span class="text-sky-700 font-bold">05</span>
+       <h4 data-template-id="lamp8-title-5" class="canva-text mt-3 font-semibold" style="color: rgb(22, 49, 66); font-weight: 600; font-style: normal; font-size: 16px;">Praktik Terbimbing 5</h4><a data-template-id="lamp8-button-5" href="https://drive.google.com/file/d/1ma3ZuTIuuJZfUJViaSWjA2oOfRehbqch/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="canva-button mt-4 inline-flex text-sm text-sky-700 font-semibold" style="color: rgb(15, 95, 143); font-weight: 700; font-style: normal; font-size: 16px;">Lihat Dokumen</a>
+      </article>
+      <article data-template-id="lamp8-card-6" class="canva-card rounded-2xl border border-slate-100 p-4 bg-white shadow-sm" style="background: rgb(255, 255, 255);">
+       <span class="text-sky-700 font-bold">06</span>
+       <h4 data-template-id="lamp8-title-6" class="canva-text mt-3 font-semibold" style="color: rgb(22, 49, 66); font-weight: 600; font-style: normal; font-size: 16px;">Praktik Terbimbing 6</h4><a data-template-id="lamp8-button-6" href="https://drive.google.com/file/d/1ekVEPav2rmeURYdz5X8QMetHFURRAqtQ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="canva-button mt-4 inline-flex text-sm text-sky-700 font-semibold" style="color: rgb(15, 95, 143); font-weight: 700; font-style: normal; font-size: 16px;">Lihat Dokumen</a>
+      </article>
+      <article data-template-id="lamp8-card-7" class="canva-card rounded-2xl border border-slate-100 p-4 bg-white shadow-sm" style="background: rgb(255, 255, 255);">
+       <span class="text-sky-700 font-bold">07</span>
+       <h4 data-template-id="lamp8-title-7" class="canva-text mt-3 font-semibold" style="color: rgb(22, 49, 66); font-weight: 600; font-style: normal; font-size: 16px;">Praktik Terbimbing 7</h4><a data-template-id="lamp8-button-7" href="https://drive.google.com/file/d/1f2FPeC5CqEkkHVV-9jE17KiEgRVmYX6m/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="canva-button mt-4 inline-flex text-sm text-sky-700 font-semibold" style="color: rgb(15, 95, 143); font-weight: 700; font-style: normal; font-size: 16px;">Lihat Dokumen</a>
+      </article>
+      <article data-template-id="lamp8-card-8" class="canva-card rounded-2xl border border-slate-100 p-4 bg-white shadow-sm" style="background: rgb(255, 255, 255);">
+       <span class="text-sky-700 font-bold">08</span>
+       <h4 data-template-id="lamp8-title-8" class="canva-text mt-3 font-semibold" style="color: rgb(22, 49, 66); font-weight: 600; font-style: normal; font-size: 16px;">Praktik Terbimbing 8</h4><a data-template-id="lamp8-button-8" href="https://drive.google.com/file/d/1Vi-ibLpt5V86zbrwNAtEFhwL_PYbh6CJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="canva-button mt-4 inline-flex text-sm text-sky-700 font-semibold" style="color: rgb(15, 95, 143); font-weight: 700; font-style: normal; font-size: 16px;">Lihat Dokumen</a>
+      </article>
+     </div>
+    </div>
+   </section>
+   <section id="praktik" class="bg-slate-900 text-white py-20 section-reveal">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+     <div class="max-w-3xl">
+      <p data-template-id="practice-eyebrow" class="canva-text text-yellow-300 font-semibold uppercase tracking-[0.22em] text-xs" style="color: rgb(253, 230, 138); font-weight: 700; font-style: normal; font-size: 16px;">PRAKTIK MENGAJAR</p>
+      <h2 data-template-id="practice-title" class="canva-text display-font mt-3 text-3xl md:text-5xl" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 24px;">Belajar dari setiap siklus pengalaman</h2>
+      <p data-template-id="practice-intro" class="canva-text mt-4 text-slate-300 leading-relaxed" style="color: rgb(203, 213, 225); font-weight: 400; font-style: normal; font-size: 16px;">Tiga siklus pembelajaran yang saya lalui untuk adaptasi di kelas.</p>
+     </div>
+     <div class="mt-12 flex flex-col md:flex-row gap-4"><button class="cycle-btn active flex-1 rounded-3xl bg-white/10 border border-white/10 p-5 text-left transition" data-cycle="1"> <span class="cycle-dot inline-block w-4 h-4 rounded-full bg-white border-4 border-slate-800"></span> <p data-template-id="cycle-one-label" class="canva-text mt-4 text-xs uppercase tracking-[0.2em] text-yellow-300" style="color: rgb(253, 230, 138); font-weight: 700; font-style: normal; font-size: 16px;">SIKLUS 1</p><h3 data-template-id="cycle-one-title" class="canva-text mt-1 text-xl font-bold" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">Awal Adaptasi</h3></button> <button class="cycle-btn flex-1 rounded-3xl bg-white/10 border border-white/10 p-5 text-left transition" data-cycle="2"> <span class="cycle-dot inline-block w-4 h-4 rounded-full bg-white border-4 border-slate-800"></span> <p data-template-id="cycle-two-label" class="canva-text mt-4 text-xs uppercase tracking-[0.2em] text-yellow-300" style="color: rgb(253, 230, 138); font-weight: 700; font-style: normal; font-size: 16px;">SIKLUS 2</p><h3 data-template-id="cycle-two-title" class="canva-text mt-1 text-xl font-bold" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">Menguatkan Strategi</h3></button> <button class="cycle-btn flex-1 rounded-3xl bg-white/10 border border-white/10 p-5 text-left transition" data-cycle="3"> <span class="cycle-dot inline-block w-4 h-4 rounded-full bg-white border-4 border-slate-800"></span> <p data-template-id="cycle-three-label" class="canva-text mt-4 text-xs uppercase tracking-[0.2em] text-yellow-300" style="color: rgb(253, 230, 138); font-weight: 700; font-style: normal; font-size: 16px;">SIKLUS 3</p><h3 data-template-id="cycle-three-title" class="canva-text mt-1 text-xl font-bold" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">Refleksi &amp; Perbaikan</h3></button>
+     </div>
+     <div class="mt-8">
+      <div id="cycle1" class="cycle-panel grid md:grid-cols-2 gap-4">
+       <article data-template-id="cycle1-card1" class="canva-card bg-white text-slate-800 rounded-3xl p-5" style="background: rgb(255, 255, 255);">
+        <h4 data-template-id="cycle1-card1-title" class="canva-text font-bold text-lg" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 16px;">🚧 Kendala</h4>
+        <p data-template-id="cycle1-card1-copy" class="canva-text mt-3 text-sm leading-6 text-slate-600" style="color: rgb(92, 113, 128); font-weight: 400; font-style: normal; font-size: 16px;">Menentukan urutan penyusunan rencana pembelajaran, memilih strategi yang sesuai, serta menyesuaikan media pembelajaran untuk tiga kelas IX.</p>
+       </article>
+       <article data-template-id="cycle1-card2" class="canva-card bg-white text-slate-800 rounded-3xl p-5" style="background: rgb(255, 255, 255);">
+        <h4 data-template-id="cycle1-card2-title" class="canva-text font-bold text-lg" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 16px;">📚 Teori/Konsep Pedagogi</h4>
+        <p data-template-id="cycle1-card2-copy" class="canva-text mt-3 text-sm leading-6 text-slate-600" style="color: rgb(92, 113, 128); font-weight: 400; font-style: normal; font-size: 16px;">Menerapkan konstruktivisme dengan siswa sebagai pusat pembelajaran, serta menggunakan model PBL dan PJBL sesuai kebutuhan kelas.</p>
+       </article>
+       <article data-template-id="cycle1-card3" class="canva-card bg-white text-slate-800 rounded-3xl p-5" style="background: rgb(255, 255, 255);">
+        <h4 data-template-id="cycle1-card3-title" class="canva-text font-bold text-lg" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 16px;">🌟 Faktor Keberhasilan</h4>
+        <p data-template-id="cycle1-card3-copy" class="canva-text mt-3 text-sm leading-6 text-slate-600" style="color: rgb(92, 113, 128); font-weight: 400; font-style: normal; font-size: 16px;">Pemanfaatan Kahoot, PPT, dan video pembelajaran meningkatkan minat serta keterlibatan siswa selama proses belajar.</p>
+       </article>
+       <article data-template-id="cycle1-card4" class="canva-card bg-white text-slate-800 rounded-3xl p-5" style="background: rgb(255, 255, 255);">
+        <h4 data-template-id="cycle1-card4-title" class="canva-text font-bold text-lg" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 16px;">🔄 Adaptasi Siswa</h4>
+        <p data-template-id="cycle1-card4-copy" class="canva-text mt-3 text-sm leading-6 text-slate-600" style="color: rgb(92, 113, 128); font-weight: 400; font-style: normal; font-size: 16px;">Media dan model pembelajaran disesuaikan dengan karakteristik siswa di tiap kelas agar pembelajaran berjalan lebih efektif.</p>
+       </article>
+      </div>
+      <div id="cycle2" class="cycle-panel hidden grid md:grid-cols-2 gap-4">
+       <article data-template-id="cycle2-card1" class="canva-card bg-white text-slate-800 rounded-3xl p-5" style="background: rgb(255, 255, 255);">
+        <h4 data-template-id="cycle2-card1-title" class="canva-text font-bold text-lg" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 16px;">🚧 Kendala</h4>
+        <p data-template-id="cycle2-card1-copy" class="canva-text mt-3 text-sm leading-6 text-slate-600" style="color: rgb(92, 113, 128); font-weight: 400; font-style: normal; font-size: 16px;">Kelas IX menjadi sangat ramai saat TGT, sementara siswa kelas VIII cenderung pasif dan kurang responsif.</p>
+       </article>
+       <article data-template-id="cycle2-card2" class="canva-card bg-white text-slate-800 rounded-3xl p-5" style="background: rgb(255, 255, 255);">
+        <h4 data-template-id="cycle2-card2-title" class="canva-text font-bold text-lg" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 16px;">📚 Teori/Konsep Pedagogi</h4>
+        <p data-template-id="cycle2-card2-copy" class="canva-text mt-3 text-sm leading-6 text-slate-600" style="color: rgb(92, 113, 128); font-weight: 400; font-style: normal; font-size: 16px;">Menggunakan TGT berbasis behaviorisme di kelas IX dan PjBL berbasis kognitivisme untuk pembelajaran puisi di kelas VIII.</p>
+       </article>
+       <article data-template-id="cycle2-card3" class="canva-card bg-white text-slate-800 rounded-3xl p-5" style="background: rgb(255, 255, 255);">
+        <h4 data-template-id="cycle2-card3-title" class="canva-text font-bold text-lg" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 16px;">🌟 Faktor Keberhasilan</h4>
+        <p data-template-id="cycle2-card3-copy" class="canva-text mt-3 text-sm leading-6 text-slate-600" style="color: rgb(92, 113, 128); font-weight: 400; font-style: normal; font-size: 16px;">Model TGT meningkatkan keaktifan siswa, sedangkan media video membantu menjaga fokus dan antusiasme belajar.</p>
+       </article>
+       <article data-template-id="cycle2-card4" class="canva-card bg-white text-slate-800 rounded-3xl p-5" style="background: rgb(255, 255, 255);">
+        <h4 data-template-id="cycle2-card4-title" class="canva-text font-bold text-lg" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 16px;">🔄 Adaptasi Siswa</h4>
+        <p data-template-id="cycle2-card4-copy" class="canva-text mt-3 text-sm leading-6 text-slate-600" style="color: rgb(92, 113, 128); font-weight: 400; font-style: normal; font-size: 16px;">Siswa kelas IX diarahkan melalui aktivitas kompetitif, sedangkan kelas VIII diberi tugas kelompok agar lebih berpartisipasi.</p>
+       </article>
+      </div>
+      <div id="cycle3" class="cycle-panel hidden grid md:grid-cols-2 gap-4">
+       <article data-template-id="cycle3-card1" class="canva-card bg-white text-slate-800 rounded-3xl p-5" style="background: rgb(255, 255, 255);">
+        <h4 data-template-id="cycle3-card1-title" class="canva-text font-bold text-lg" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 16px;">🚧 Kendala</h4>
+        <p data-template-id="cycle3-card1-copy" class="canva-text mt-3 text-sm leading-6 text-slate-600" style="color: rgb(92, 113, 128); font-weight: 400; font-style: normal; font-size: 16px;">Pengelolaan waktu belum optimal dan suasana kelas masih perlu dibuat lebih aktif serta interaktif.</p>
+       </article>
+       <article data-template-id="cycle3-card2" class="canva-card bg-white text-slate-800 rounded-3xl p-5" style="background: rgb(255, 255, 255);">
+        <h4 data-template-id="cycle3-card2-title" class="canva-text font-bold text-lg" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 16px;">📚 Teori/Konsep Pedagogi</h4>
+        <p data-template-id="cycle3-card2-copy" class="canva-text mt-3 text-sm leading-6 text-slate-600" style="color: rgb(92, 113, 128); font-weight: 400; font-style: normal; font-size: 16px;">Menggunakan konstruktivisme dan Problem Based Learning melalui kegiatan berkelompok dalam menyusun puisi.</p>
+       </article>
+       <article data-template-id="cycle3-card3" class="canva-card bg-white text-slate-800 rounded-3xl p-5" style="background: rgb(255, 255, 255);">
+        <h4 data-template-id="cycle3-card3-title" class="canva-text font-bold text-lg" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 16px;">🌟 Faktor Keberhasilan</h4>
+        <p data-template-id="cycle3-card3-copy" class="canva-text mt-3 text-sm leading-6 text-slate-600" style="color: rgb(92, 113, 128); font-weight: 400; font-style: normal; font-size: 16px;">Kahoot sebagai tes diagnostik dan PowerPoint sebagai media materi membantu pembelajaran lebih menarik dan terstruktur.</p>
+       </article>
+       <article data-template-id="cycle3-card4" class="canva-card bg-white text-slate-800 rounded-3xl p-5" style="background: rgb(255, 255, 255);">
+        <h4 data-template-id="cycle3-card4-title" class="canva-text font-bold text-lg" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 16px;">🔄 Adaptasi Siswa</h4>
+        <p data-template-id="cycle3-card4-copy" class="canva-text mt-3 text-sm leading-6 text-slate-600" style="color: rgb(92, 113, 128); font-weight: 400; font-style: normal; font-size: 16px;">Tingkat kesulitan tugas disederhanakan agar lebih sesuai kemampuan siswa dan meningkatkan rasa percaya diri mereka.</p>
+       </article>
+      </div>
+     </div>
+    </div>
+   </section>
+   <section id="model-guru" class="max-w-7xl mx-auto px-5 md:px-8 py-20 section-reveal">
+    <div class="max-w-3xl mb-10">
+     <p data-template-id="model-eyebrow" class="canva-text text-sky-700 font-semibold uppercase tracking-[0.22em] text-xs" style="color: rgb(15, 95, 143); font-weight: 700; font-style: normal; font-size: 16px;">MODEL GURU</p>
+     <h2 data-template-id="model-title" class="canva-text display-font mt-3 text-3xl md:text-5xl text-slate-900" style="color: rgb(16, 47, 70); font-weight: 700; font-style: normal; font-size: 24px;">Sosok guru yang ingin saya wujudkan.</h2>
+    </div>
+    <div data-template-id="vision-card" class="canva-card rounded-[2rem] bg-sky-800 text-white p-7 md:p-10 relative overflow-hidden" style="background: rgb(15, 95, 143);">
+     <div class="absolute right-0 top-0 w-72 h-72 rounded-full bg-yellow-300/20 translate-x-1/3 -translate-y-1/3"></div>
+     <p data-template-id="vision-label" class="canva-text text-xs uppercase tracking-[0.22em] text-sky-100" style="color: rgb(223, 244, 251); font-weight: 400; font-style: normal; font-size: 16px;">VISI GURU PROFESIONAL</p>
+     <h3 data-template-id="vision-title" class="canva-text display-font mt-4 text-3xl md:text-5xl max-w-4xl leading-tight" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 19px;">Menjadi guru yang inspiratif, reflektif, dan berpusat pada murid.</h3>
+     <div class="grid md:grid-cols-2 gap-4 mt-8">
+      <p data-template-id="vision-point-1" class="canva-text bg-white/10 rounded-2xl p-4" style="background: rgba(255, 255, 255, 0.1); color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Menjadi guru yang inspiratif dan profesional</p>
+      <p data-template-id="vision-point-2" class="canva-text bg-white/10 rounded-2xl p-4" style="background: rgba(255, 255, 255, 0.1); color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Mewujudkan pembelajaran yang aktif, kreatif, inovatif, dan menyenangkan</p>
+      <p data-template-id="vision-point-3" class="canva-text bg-white/10 rounded-2xl p-4" style="background: rgba(255, 255, 255, 0.1); color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Menjadi guru pembelajar sepanjang hayat</p>
+      <p data-template-id="vision-point-4" class="canva-text bg-white/10 rounded-2xl p-4" style="background: rgba(255, 255, 255, 0.1); color: rgb(255, 255, 255); font-weight: 400; font-style: normal; font-size: 16px;">Menjadi fasilitator pembelajaran yang berpusat pada murid</p>
+     </div>
+    </div>
+    <div class="grid lg:grid-cols-2 gap-6 mt-6">
+     <article data-template-id="mission-card" class="canva-card bg-sky-50 rounded-3xl p-6" style="background: rgb(238, 250, 255);">
+      <h3 data-template-id="mission-title" class="canva-text text-2xl font-bold" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 19px;">Misi</h3>
+      <div class="mt-5 space-y-4">
+       <div class="flex gap-3">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-sky-700 mt-1"></i>
+        <p data-template-id="mission-1" class="canva-text text-slate-700" style="color: rgb(51, 65, 85); font-weight: 400; font-style: normal; font-size: 16px;">Menciptakan pembelajaran yang bermakna dan menyenangkan.</p>
+       </div>
+       <div class="flex gap-3">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-sky-700 mt-1"></i>
+        <p data-template-id="mission-2" class="canva-text text-slate-700" style="color: rgb(51, 65, 85); font-weight: 400; font-style: normal; font-size: 16px;">Mengembangkan potensi peserta didik secara utuh.</p>
+       </div>
+       <div class="flex gap-3">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-sky-700 mt-1"></i>
+        <p data-template-id="mission-3" class="canva-text text-slate-700" style="color: rgb(51, 65, 85); font-weight: 400; font-style: normal; font-size: 16px;">Mengintegrasikan kreativitas dan teknologi dalam pembelajaran.</p>
+       </div>
+       <div class="flex gap-3">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-sky-700 mt-1"></i>
+        <p data-template-id="mission-4" class="canva-text text-slate-700" style="color: rgb(51, 65, 85); font-weight: 400; font-style: normal; font-size: 16px;">Menjadi teladan dalam sikap, etika, dan semangat belajar.</p>
+       </div>
+      </div>
+     </article>
+     <article data-template-id="competency-card" class="canva-card bg-white border border-slate-100 rounded-3xl p-6 shadow-sm" style="background: rgb(255, 255, 255);">
+      <h3 data-template-id="competency-title" class="canva-text text-2xl font-bold" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 19px;">Kompetensi yang Ingin Dikembangkan</h3>
+      <div class="grid grid-cols-2 gap-4 mt-5">
+       <div data-template-id="competency-1" class="canva-card rounded-2xl bg-sky-50 p-4 text-center" style="background: rgb(238, 250, 255);">
+        <i data-lucide="brain" class="w-6 h-6 mx-auto text-sky-700"></i>
+        <p data-template-id="competency-1-text" class="canva-text mt-3 text-sm font-semibold" style="color: rgb(22, 49, 66); font-weight: 600; font-style: normal; font-size: 16px;">Pedagogik</p>
+       </div>
+       <div data-template-id="competency-2" class="canva-card rounded-2xl bg-yellow-50 p-4 text-center" style="background: rgb(255, 248, 219);">
+        <i data-lucide="book-open-check" class="w-6 h-6 mx-auto text-yellow-700"></i>
+        <p data-template-id="competency-2-text" class="canva-text mt-3 text-sm font-semibold" style="color: rgb(22, 49, 66); font-weight: 600; font-style: normal; font-size: 16px;">Profesional</p>
+       </div>
+       <div data-template-id="competency-3" class="canva-card rounded-2xl bg-sky-50 p-4 text-center" style="background: rgb(238, 250, 255);">
+        <i data-lucide="users" class="w-6 h-6 mx-auto text-sky-700"></i>
+        <p data-template-id="competency-3-text" class="canva-text mt-3 text-sm font-semibold" style="color: rgb(22, 49, 66); font-weight: 600; font-style: normal; font-size: 16px;">Sosial</p>
+       </div>
+       <div data-template-id="competency-4" class="canva-card rounded-2xl bg-yellow-50 p-4 text-center" style="background: rgb(255, 248, 219);">
+        <i data-lucide="sparkles" class="w-6 h-6 mx-auto text-yellow-700"></i>
+        <p data-template-id="competency-4-text" class="canva-text mt-3 text-sm font-semibold" style="color: rgb(22, 49, 66); font-weight: 600; font-style: normal; font-size: 16px;">Kepribadian</p>
+       </div>
+      </div>
+     </article>
+    </div>
+    <div class="mt-8">
+     <h3 data-template-id="character-title" class="canva-text text-2xl font-bold" style="color: rgb(22, 49, 66); font-weight: 700; font-style: normal; font-size: 19px;">Karakter Guru yang Ingin Dibangun</h3>
+     <div class="flex flex-wrap gap-3 mt-4"><span data-template-id="character-1" class="canva-tag px-4 py-2 rounded-full bg-sky-100 text-sky-800" style="background: rgb(223, 244, 251); color: rgb(15, 95, 143); font-weight: 400; font-style: normal; font-size: 16px;">Integritas</span> <span data-template-id="character-2" class="canva-tag px-4 py-2 rounded-full bg-yellow-100 text-yellow-800" style="background: rgb(255, 241, 184); color: rgb(138, 101, 0); font-weight: 400; font-style: normal; font-size: 16px;">Kreativitas</span> <span data-template-id="character-3" class="canva-tag px-4 py-2 rounded-full bg-sky-100 text-sky-800" style="background: rgb(223, 244, 251); color: rgb(15, 95, 143); font-weight: 400; font-style: normal; font-size: 16px;">Adaptabilitas</span> <span data-template-id="character-4" class="canva-tag px-4 py-2 rounded-full bg-yellow-100 text-yellow-800" style="background: rgb(255, 241, 184); color: rgb(138, 101, 0); font-weight: 400; font-style: normal; font-size: 16px;">Empati</span> <span data-template-id="character-5" class="canva-tag px-4 py-2 rounded-full bg-sky-100 text-sky-800" style="background: rgb(223, 244, 251); color: rgb(15, 95, 143); font-weight: 400; font-style: normal; font-size: 16px;">Kolaborasi</span> <span data-template-id="character-6" class="canva-tag px-4 py-2 rounded-full bg-yellow-100 text-yellow-800" style="background: rgb(255, 241, 184); color: rgb(138, 101, 0); font-weight: 400; font-style: normal; font-size: 16px;">Pembelajar Sepanjang Hayat</span>
+     </div>
+    </div>
+   </section>
+   <section id="dokumentasi" class="bg-sky-50 py-20 section-reveal">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+     <div class="max-w-3xl mb-10">
+      <p data-template-id="gallery-eyebrow" class="canva-text text-sky-700 font-semibold uppercase tracking-[0.22em] text-xs" style="color: rgb(15, 95, 143); font-weight: 700; font-style: normal; font-size: 16px;">DOKUMENTASI</p>
+      <h2 data-template-id="gallery-title" class="canva-text display-font mt-3 text-3xl md:text-5xl text-slate-900" style="color: rgb(16, 47, 70); font-weight: 700; font-style: normal; font-size: 24px;">Perjalanan di ruang belajar</h2>
+      <p data-template-id="gallery-intro" class="canva-text mt-4 text-slate-600" style="color: rgb(92, 113, 128); font-weight: 400; font-style: normal; font-size: 16px;">Momen yang merekam proses, kolaborasi, dan pengalaman selama kegiatan PPL.</p>
+     </div>
+     <div class="grid md:grid-cols-4 gap-4 auto-rows-[220px]"><button class="gallery-card md:col-span-2 md:row-span-2 relative overflow-hidden rounded-3xl group" data-gallery="1"> <img data-template-id="gallery-image-1" loading="lazy" class="canva-image w-full h-full object-cover transition duration-500" src="https://iili.io/Cx6m7kJ.md.jpg" alt="Observasi Sekolah">
+       <div class="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent"></div><p data-template-id="gallery-caption-1" class="canva-text absolute left-5 bottom-5 text-white font-semibold" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Observasi Sekolah</p></button> <button class="gallery-card relative overflow-hidden rounded-3xl group" data-gallery="2"> <img data-template-id="gallery-image-2" loading="lazy" class="canva-image w-full h-full object-cover transition duration-500" src="https://iili.io/Cx6bxln.md.jpg" alt="Praktik Mengajar">
+       <div class="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent"></div><p data-template-id="gallery-caption-2" class="canva-text absolute left-4 bottom-4 text-white font-semibold text-sm" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Praktik Mengajar</p></button> <button class="gallery-card relative overflow-hidden rounded-3xl group" data-gallery="3"> <img data-template-id="gallery-image-3" loading="lazy" class="canva-image w-full h-full object-cover transition duration-500" src="https://iili.io/Cx6piSn.md.jpg" alt="Guru Pamong dan DPL">
+       <div class="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent"></div><p data-template-id="gallery-caption-3" class="canva-text absolute left-4 bottom-4 text-white font-semibold text-sm" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Guru Pamong &amp; DPL</p></button> <button class="gallery-card md:col-span-2 relative overflow-hidden rounded-3xl group" data-gallery="4"> <img data-template-id="gallery-image-4" loading="lazy" class="canva-image w-full h-full object-cover transition duration-500" src="https://iili.io/Cx6DVnI.md.jpg" alt="Kegiatan PPG">
+       <div class="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent"></div><p data-template-id="gallery-caption-4" class="canva-text absolute left-5 bottom-5 text-white font-semibold" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Kegiatan PPG</p></button>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer data-template-id="footer-section" class="canva-footer bg-slate-900 text-white" style="background: rgb(15, 23, 42);">
+   <div class="max-w-7xl mx-auto px-5 md:px-8 py-8 flex flex-col md:flex-row justify-between gap-4">
+    <div>
+     <p data-template-id="footer-name" class="canva-text font-semibold" style="color: rgb(255, 255, 255); font-weight: 700; font-style: normal; font-size: 16px;">Fadhillah Nur Farida</p>
+     <p data-template-id="footer-study" class="canva-text text-slate-300 text-sm mt-1" style="color: rgb(203, 213, 225); font-weight: 400; font-style: normal; font-size: 16px;">Pendidikan Bahasa dan Sastra Indonesia</p>
+    </div>
+    <p data-template-id="footer-year" class="canva-text text-slate-300 text-sm" style="color: rgb(203, 213, 225); font-weight: 400; font-style: normal; font-size: 16px;">PPG Prajabatan 2026 · Gelombang 1</p>
+   </div>
+  </footer>
+  <div id="galleryModal" class="hidden fixed inset-0 z-[80] bg-black/80 p-4 items-center justify-center"><button id="closeModal" class="absolute right-5 top-5 w-11 h-11 rounded-full bg-white flex items-center justify-center text-slate-900" aria-label="Tutup preview"> <i data-lucide="x" class="w-5 h-5"></i> </button> <img id="modalImage" class="max-w-5xl max-h-[85%] rounded-2xl object-contain">
+  </div>
+  <script src="/_sdk/editing_sdk.js"></script>
+  <script>
+    lucide.createIcons();
+
+
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+
+    const revealEls = document.querySelectorAll('.section-reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, {threshold:.12});
+    revealEls.forEach(el => observer.observe(el));
+
+
+    document.querySelectorAll('.cycle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cycle-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.cycle-panel').forEach(panel => panel.classList.add('hidden'));
+        document.getElementById('cycle' + btn.dataset.cycle).classList.remove('hidden');
+      });
+    });
+
+
+    const modal = document.getElementById('galleryModal');
+    const modalImage = document.getElementById('modalImage');
+    document.querySelectorAll('.gallery-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const img = card.querySelector('img');
+        modalImage.src = img.src;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      });
+    });
+    document.getElementById('closeModal').addEventListener('click', () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+    modal.addEventListener('click', (e) => {
+      if(e.target === modal){
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a0e28bad23f8c5bc',t:'MTc4MTg3MjIzMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+</body></html>
+
